@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тимофей Шевлягин — разработчик для малого бизнеса</title>
+<style>
+:root{--bg:#0b0b0c;--g1:#161618;--g2:#232326;--g3:#3a3a3f;--mute:#a1a1a8;--ink:#f4f4f5;--or:#ff7a1a;--or2:#ff9a4d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:70px}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+#bg{position:fixed;inset:0;overflow:hidden;z-index:0;background:linear-gradient(160deg,#050505,#1a1a1d 55%,#0b0b0c);pointer-events:none}
+.win{position:absolute;width:190px;height:125px;border:1px solid var(--g3);border-radius:8px;background:var(--g1);opacity:.5;overflow:hidden}
+.win i{display:block;height:16px;background:var(--g2)}
+.win u{display:block;height:8px;margin:8px 10px 0;background:var(--g2);border-radius:3px}
+.win u:nth-child(3){width:55%;background:#3a2414}
+.win u:nth-child(5){width:70%}
+.fing{position:absolute;opacity:.28;filter:grayscale(.6)}
+header{position:sticky;top:0;z-index:5;background:rgba(11,11,12,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--g2)}
+nav{max-width:1040px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+nav b{font:700 20px Georgia,serif;text-decoration:none}
+nav b span{color:var(--or)}
+.menu{display:flex;gap:6px;flex-wrap:wrap}
+.menu a{text-decoration:none;color:var(--mute);padding:6px 11px;border-radius:6px;font-size:15px}
+.menu a:hover{color:var(--ink);background:var(--g2)}
+.menu a.on{color:var(--bg);background:var(--or)}
+main{position:relative;z-index:1}
+.page{display:none;max-width:1040px;margin:0 auto;padding:48px 20px 72px}
+.page.on{display:block}
+#home{max-width:none;padding:0;min-height:calc(100vh - 62px);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#home.on{display:flex}
+#home h1{font-size:clamp(32px,6vw,58px);max-width:18ch;padding:0 20px}
+#home p{color:var(--mute);max-width:52ch;padding:0 20px;font-size:19px}
+.zone{margin-top:24px;padding:46px 90px;cursor:pointer}
+.big{display:inline-block;background:var(--or);color:#140a02;font:700 clamp(22px,4vw,34px) Georgia,serif;padding:26px 56px;border-radius:10px;text-decoration:none;opacity:0;transform:scale(.94);transition:opacity .7s ease,transform .7s ease,background .3s}
+.zone:hover .big,.zone:focus-within .big,.big:focus-visible{opacity:1;transform:scale(1)}
+.big:hover{background:var(--or2)}
+.hint{font-size:14px;color:var(--mute);margin-top:-18px}
+@media(hover:none){.big{opacity:1;transform:none}.hint{display:none}}
+h2.t{font-size:clamp(28px,4.5vw,42px);margin-bottom:10px}
+.lead{color:var(--mute);max-width:60ch;margin:0 0 28px}
+.panel{background:rgba(22,22,24,.92);border:1px solid var(--g2);border-radius:8px;padding:20px}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:28px}
+.facts{display:grid;gap:12px;align-content:start}
+.facts b{display:block;font:22px Georgia,serif;color:var(--or)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.svc{display:flex;flex-direction:column;gap:8px}
+.svc h3{font-size:20px}
+.svc p{margin:0;color:var(--mute);font-size:15.5px}
+.meta{margin-top:auto;padding-top:10px;border-top:1px dashed var(--g3);display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute)}
+.meta strong{color:var(--or)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;counter-reset:s}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:block;font:700 30px Georgia,serif;color:var(--or)}
+.steps b{display:block}
+details{margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:10px 0 0;color:var(--mute)}
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+input,textarea,select{font:inherit;padding:11px 12px;border:1px solid var(--g3);border-radius:6px;background:var(--g1);color:var(--ink);width:100%}
+.btn{background:var(--or);color:#140a02;border:0;padding:13px 22px;border-radius:6px;font:600 16px inherit;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.btn:hover{background:var(--or2)}
+.links{display:grid;gap:10px;align-content:start}
+.links a{text-decoration:none;display:block}
+.links a:hover{border-color:var(--or)}
+.links span{display:block;color:var(--mute);font-size:14px}
+#ok{display:none;border-color:var(--or)}
+footer{position:relative;z-index:1;border-top:1px solid var(--g2);padding:24px 20px;text-align:center;color:var(--mute);font-size:14px;background:var(--bg)}
+@media(max-width:760px){.two{grid-template-columns:1fr}.zone{padding:36px 24px}}
+.stars{color:var(--or);letter-spacing:2px;font-size:18px}.pend{color:#e0a800;font-size:13px}.rq{margin:0;color:var(--ink);font-size:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{background:var(--g1);color:var(--mute);border:1px solid var(--g3);border-radius:6px;padding:9px 16px;font:15px inherit;cursor:pointer}
+.tab.on{background:var(--or);color:#140a02;border-color:var(--or);font-weight:600}
+.case{padding:0;overflow:hidden}
+#caseList{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}.cv svg{width:100%;height:auto;display:block}.cv{height:auto;display:flex;align-items:center;justify-content:center;font-size:56px;background:linear-gradient(135deg,var(--g2),var(--g1));border-bottom:1px solid var(--g3)}
+.cb{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cb em{font-style:normal;color:var(--or);font-size:14px}
+.tg{display:flex;gap:6px;flex-wrap:wrap}
+.tg span{background:var(--g2);border-radius:20px;padding:2px 10px;font-size:12.5px;color:var(--mute)}
+.cb .res{color:var(--ink);font-size:15px}
+.cb .btn{margin-top:6px;padding:9px 16px;font-size:14px}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<header><nav>
+<b><a href="#home" style="text-decoration:none">Тимофей <span>Шевлягин</span></a></b>
+<div class="menu" id="menu">
+<a href="#home">Главная</a><a href="#about">Обо мне</a><a href="#services">Услуги</a><a href="#cases">Кейсы</a><a href="#reviews">Отзывы</a><a href="#process">Как работаю</a><a href="#support">Поддержка</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a>
+</div>
+</nav></header>
+
+<main>
+<section class="page" id="home">
+<h1>Тимофей Шевлягин: программист для вашего бизнеса</h1>
+<p>Сайты, Telegram-боты, PWA-приложения и автоматизация. Закрываю бизнес-процессы малого бизнеса под ключ.</p>
+<div class="zone"><a class="big" href="#contact">Обсудить проект</a></div>
+<div class="hint">Наведите курсор на центр экрана</div>
+</section>
+
+<section class="page" id="about">
+<h2 class="t">Обо мне</h2>
+<p class="lead">Привет, я Тимофей. Помогаю небольшим компаниям работать быстрее с помощью программ.</p>
+<div class="two">
+<div class="panel">
+<p>Я разработчик с опытом 2 года. Работаю с владельцами малого бизнеса, у которых нет своего IT-отдела: вы объясняете задачу обычными словами, я предлагаю решение, делаю его и показываю, как им пользоваться.</p>
+<p>Мне важно, чтобы разработка окупалась: меньше ручной рутины, больше заявок, понятные цифры. Поэтому я начинаю с вопросов о вашем бизнесе, а не с выбора технологий.</p>
+<p>Работаю по договору с фиксированной ценой и этапами. Исходники и доступы остаются у вас.</p>
+<p><a class="btn" href="#services">Смотреть услуги</a></p>
+</div>
+<div class="facts">
+<div class="panel"><b>2 года</b>коммерческой разработки</div>
+<div class="panel"><b>Стек</b>JavaScript/TypeScript, Python, Node.js, React, PostgreSQL</div>
+<div class="panel"><b>Полный цикл</b>аналитика, дизайн, код, запуск, поддержка</div>
+</div>
+</div>
+</section>
+
+<section class="page" id="services">
+<h2 class="t">Каталог услуг</h2>
+<p class="lead">Цены и сроки ориентировочные. Точную смету назову после короткого разговора о задаче.</p>
+<div class="tabs" id="tabs"><button class="tab on" data-f="all">Все услуги (15)</button><button class="tab" data-f="small">Для малого бизнеса (5)</button></div>
+<p class="lead" id="tabnote" style="display:none">Пять самых востребованных решений для небольших компаний: боты, PWA-приложение, запись клиентов и приём платежей.</p>
+<div class="grid" id="catalog"></div>
+</section>
+
+<section class="page" id="cases">
+<h2 class="t">Кейсы и портфолио</h2>
+<p class="lead">Примеры работ для малого бизнеса в разных нишах. Нажмите на кейс, чтобы увидеть задачу, решение и результат.</p>
+<div id="adm" class="panel" style="display:none;margin-bottom:16px"></div>
+<div class="grid" id="caseList"></div>
+<p style="margin-top:24px"><a class="btn" href="#contact">Хочу такой же проект</a></p>
+</section>
+
+<section class='page' id='reviews'><h2 class='t'>Отзывы клиентов</h2><p class='lead'>Что говорят те, кто уже работал со мной. Если вы пользовались моими услугами, оставьте свой отзыв ниже.</p><div class='panel' id='rsum' style='margin-bottom:16px'></div><p><a class='btn' href='#rform' id='rgo'>Оставить отзыв</a></p><div class='grid' id='rlist'></div><form id='rf' class='panel' style='margin-top:28px;max-width:560px'><h3 id='rform'>Оставить отзыв</h3><label>Ваше имя<input id='r1' required></label><label>Какую работу вам выполнили<select id='r2'></select></label><label>Оценка<select id='r3'><option value='5'>5 — отлично</option><option value='4'>4 — хорошо</option><option value='3'>3 — нормально</option><option value='2'>2 — плохо</option><option value='1'>1 — очень плохо</option></select></label><label>Ваш отзыв<textarea id='r4' rows='4' required></textarea></label><label style='display:flex;gap:8px;align-items:center'><input id='r5' type='checkbox' required style='width:auto'>Я пользовался(ась) услугами Тимофея</label><button class='btn' type='submit'>Отправить отзыв</button><div id='rmsg' role='status' style='color:var(--or)'></div><small style='color:var(--mute)'>Отзыв появится на сайте после проверки.</small></form></section>
+
+<section class="page" id="process">
+<h2 class="t">Как мы работаем</h2>
+<p class="lead">Простая схема без сюрпризов по срокам и бюджету.</p>
+<ol class="steps">
+<li class="panel"><b>Знакомство</b>Созвон на 20–30 минут, разбираем задачу и цели. Бесплатно.</li>
+<li class="panel"><b>Предложение</b>Присылаю план, срок, цену и список того, что вы получите.</li>
+<li class="panel"><b>Разработка</b>Показываю промежуточные результаты каждые несколько дней.</li>
+<li class="panel"><b>Запуск</b>Выкладываю в рабочую среду, обучаю вас и команду.</li>
+<li class="panel"><b>Поддержка</b>Слежу за работой, исправляю ошибки, развиваю проект.</li>
+</ol>
+</section>
+
+<section class="page" id="support">
+<h2 class="t">Поддержка после запуска</h2>
+<p class="lead">Проект не остаётся без присмотра. Выберите уровень, который подходит вашему бизнесу.</p>
+<div class="grid">
+<div class="panel svc"><h3>Базовая</h3><p>Хостинг, домен и сертификаты под контролем. Ответ на обращение в течение 2 рабочих дней.</p><div class="meta"><span>Мониторинг, копии</span><strong>от 2 500 ₽/мес</strong></div></div>
+<div class="panel svc"><h3>Стандарт</h3><p>Всё из базовой плюс до 5 часов доработок в месяц и ответ в течение рабочего дня.</p><div class="meta"><span>Правки, мелкие функции</span><strong>от 6 000 ₽/мес</strong></div></div>
+<div class="panel svc"><h3>Партнёрская</h3><p>Я работаю как ваш внешний IT-отдел: приоритетные задачи, аналитика, развитие продукта.</p><div class="meta"><span>Ответ до 4 часов</span><strong>от 15 000 ₽/мес</strong></div></div>
+</div>
+<p style="margin-top:24px"><a class="btn" href="#contact">Подключить поддержку</a></p>
+</section>
+
+<section class="page" id="faq">
+<h2 class="t">Частые вопросы</h2>
+<p class="lead">Если не нашли ответ, напишите мне на странице контактов.</p>
+<details class="panel"><summary>Вы работаете один?</summary><p>Да, проект веду я сам. Если нужен дизайнер, копирайтер или SMM-специалист, подключу проверенных коллег, и вы увидите это в смете.</p></details>
+<details class="panel"><summary>Как формируется цена?</summary><p>Фиксируется после обсуждения задачи. Оплата частями: предоплата, затем по этапам. Договор и акт по желанию.</p></details>
+<details class="panel"><summary>Кому принадлежит результат?</summary><p>Вам. Передаю исходный код и доступы к хостингу, домену и сервисам.</p></details>
+<details class="panel"><summary>Что, если нужны правки после сдачи?</summary><p>Исправление ошибок в течение 30 дней бесплатно. Дальше по тарифам поддержки.</p></details>
+<details class="panel"><summary>Можно начать с малого?</summary><p>Да. Многие начинают с бота или лендинга, а потом добавляют CRM, оплату и аналитику.</p></details>
+</section>
+
+<section class="page" id="contact">
+<h2 class="t">Контакты</h2>
+<p class="lead">Опишите задачу в паре предложений. Отвечу в течение дня.</p>
+<div class="two">
+<form id="f" class="panel">
+<label>Имя<input name="n" required autocomplete="name"></label>
+<label>Как с вами связаться<input name="c" required placeholder="Telegram, телефон или email"></label>
+<label>Что нужно<select id="sel"></select></label>
+<label>Расскажите о задаче<textarea rows="4"></textarea></label>
+<button class="btn" type="submit">Отправить заявку</button>
+<div id="ok" class="panel" role="status">Спасибо! Заявка принята, я свяжусь с вами в ближайшее время.</div>
+</form>
+<div class="links">
+<a class="panel" href="https://t.me/your_username"><b>Telegram</b><span>@your_username, быстрее всего</span></a>
+<a class="panel" href="mailto:hello@example.com"><b>Email</b><span>hello@example.com</span></a>
+<a class="panel" href="tel:+70000000000"><b>Телефон</b><span>+7 000 000-00-00, ежедневно 10:00–20:00</span></a>
+<a class="panel" href="https://github.com/your_username"><b>GitHub</b><span>примеры кода и проектов</span></a>
+</div>
+</div>
+</section>
+</main>
+<footer>© 2026 Тимофей Шевлягин. Разработка для малого бизнеса.</footer>
+
+<script>
+var S=[
+["Лендинг-визитка","Одностраничный сайт с описанием услуг, отзывами и формой заявки. Адаптивный, быстрый, с базовой SEO-настройкой.","5–7 дней","от 11 000 ₽"],
+["Корпоративный сайт","Многостраничный сайт компании с разделами, блогом и удобной админкой для самостоятельного редактирования.","2–4 недели","от 34 000 ₽"],
+["Интернет-магазин","Каталог, корзина, онлайн-оплата, доставка, личный кабинет и интеграция с учётной системой.","3–6 недель","от 60 000 ₽"],
+["Telegram-бот для заявок","Приём заказов и записей, уведомления вам и клиентам, напоминания, простая админ-панель.","5–10 дней","от 15 000 ₽"],
+["Telegram-магазин (Mini App)","Каталог и оплата прямо в Telegram, корзина, статусы заказов и рассылки покупателям.","3–5 недель","от 45 000 ₽"],
+["PWA-приложение","Приложение, которое ставится на телефон с сайта, работает офлайн и присылает push-уведомления.","3–6 недель","от 52 000 ₽"],
+["CRM под ваш бизнес","Клиенты, сделки, задачи и история общения в одном месте. Только нужные вам функции.","4–8 недель","от 68 000 ₽"],
+["Онлайн-запись и бронирование","Календарь, расписание мастеров или залов, напоминания по SMS и в мессенджерах, предоплата.","1–3 недели","от 22 000 ₽"],
+["Приём платежей","Подключение эквайринга, ЮKassa, СБП, чеки по 54-ФЗ, подписки и автоматические возвраты.","3–7 дней","от 9 000 ₽"],
+["Автоматизация процессов","Связываю сайт, почту, таблицы, мессенджеры и CRM: заявки обрабатываются сами, без ручного копирования.","1–3 недели","от 19 000 ₽"],
+["Парсеры и интеграции","Сбор данных с сайтов, выгрузки из маркетплейсов, обмен с 1С, API партнёров, синхронизация остатков.","1–3 недели","от 15 000 ₽"],
+["Дашборды и отчёты","Автоматические отчёты по продажам, рекламе и складу в Google Таблицах или на веб-панели.","1–2 недели","от 13 000 ₽"],
+["Чат-бот с ИИ","Бот отвечает на частые вопросы клиентов по вашей базе знаний на сайте, в Telegram и VK.","1–2 недели","от 22 000 ₽"],
+["Рассылки и email-маркетинг","Настройка писем, цепочек, сегментации и триггеров: приветствие, брошенная корзина, напоминания.","3–7 дней","от 7 000 ₽"],
+["Доработка и спасение сайта","Исправление ошибок, ускорение, перенос на новый хостинг, защита от взлома, обновление старого кода.","1–5 дней","от 3 500 ₽"]
+];
+var cat=document.getElementById('catalog'),sel=document.getElementById('sel');
+S.forEach(function(s){
+cat.insertAdjacentHTML('beforeend','<article class="panel svc"><h3>'+s[0]+'</h3><p>'+s[1]+'</p><div class="meta"><span>Срок: '+s[2]+'</span><strong>'+s[3]+'</strong></div></article>');
+sel.insertAdjacentHTML('beforeend','<option>'+s[0]+'</option>');
+});
+sel.insertAdjacentHTML('beforeend','<option>Другое</option>');
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block';this.reset()});
+var bg=document.getElementById('bg'),h='';
+for(var i=0;i<26;i++){
+var x=(i*37)%100,y=(i*53)%100,r=((i*17)%40)-20;
+h+='<div class="win" style="left:'+x+'%;top:'+y+'%;transform:rotate('+r+'deg)"><i></i><u></u><u></u><u></u><u></u></div>';
+if(i%2===0)h+='<div class="fing" style="left:'+((x+11)%96)+'%;top:'+((y+17)%92)+'%;font-size:'+(28+(i%4)*12)+'px">👇</div>';
+}
+bg.innerHTML=h;
+var SMALL=[3,4,5,7,8],cards=cat.children,tabs=document.querySelectorAll('.tab');
+tabs.forEach(function(b){b.addEventListener('click',function(){
+tabs.forEach(function(t){t.classList.toggle('on',t===b)});
+var sm=b.getAttribute('data-f')==='small';
+document.getElementById('tabnote').style.display=sm?'block':'none';
+for(var i=0;i<cards.length;i++)cards[i].style.display=(!sm||SMALL.indexOf(i)>-1)?'':'none';
+})});
+/* КЕЙСЫ: чтобы добавить новый, скопируйте любой объект ниже и вставьте в конец списка. link: ссылка на файл или демо (можно оставить пустой) */
+var CASES=[
+{icon:'💅',title:'PWA для студии маникюра',niche:'Бьюти',desc:'Приложение для записи клиенток: выбор мастера и услуги, свободные окна, напоминания push-уведомлением и история визитов.',res:'Результат: меньше пропущенных записей, администратор больше не отвечает на одни и те же вопросы.',tags:['PWA','Запись','Push'],link:''},
+{icon:'🏗️',title:'Сайт для строительной бригады',niche:'Строительство',desc:'Сайт с портфолио объектов, калькулятором ориентировочной сметы и формой заявки с отправкой в Telegram.',res:'Результат: заявки приходят сразу в мессенджер с параметрами объекта.',tags:['Сайт','Калькулятор','Заявки'],link:''},
+{icon:'☕',title:'Telegram-бот для кофейни',niche:'Общепит',desc:'Меню, предзаказ к определённому времени, оплата и карта лояльности «десятый кофе в подарок».',res:'Результат: меньше очереди в часы пик, постоянные гости возвращаются чаще.',tags:['Telegram-бот','Оплата','Лояльность'],link:''},
+{icon:'🌸',title:'Telegram Mini App для цветочного магазина',niche:'Розница',desc:'Каталог букетов, выбор времени доставки, открытка с текстом и статус заказа прямо в Telegram.',res:'Результат: оформление заказа за минуту без звонков и переписки.',tags:['Mini App','Каталог','Доставка'],link:''},
+{icon:'🔧',title:'Бот записи для автосервиса',niche:'Услуги',desc:'Запись на ремонт, уведомления о готовности машины, напоминание о плановом ТО и сбор отзывов.',res:'Результат: клиенты знают статус ремонта, мастера не отвлекаются на звонки.',tags:['Telegram-бот','Уведомления','CRM'],link:''},
+{icon:'🧹',title:'CRM и отчёты для клининговой компании',niche:'Сервис',desc:'База клиентов, график бригад, расчёт стоимости уборки и автоматический отчёт по выручке за неделю.',res:'Результат: график и деньги видны в одном месте, а не в десяти таблицах.',tags:['CRM','Дашборд','Автоматизация'],link:''}
+];
+var SVG1='<svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial,sans-serif"><rect width="420" height="300" fill="#161618"/><rect x="135" y="12" width="150" height="276" rx="20" fill="#0b0b0c" stroke="#3a3a3f" stroke-width="3"/><rect x="145" y="26" width="130" height="36" rx="6" fill="#232326"/><text x="158" y="49" fill="#f4f4f5" font-size="13" font-weight="700">Nail Studio</text><circle cx="258" cy="44" r="7" fill="#ff7a1a"/><text x="145" y="84" fill="#a1a1a8" font-size="10">Выберите услугу</text><rect x="145" y="90" width="130" height="26" rx="6" fill="#232326" stroke="#ff7a1a"/><text x="153" y="107" fill="#f4f4f5" font-size="11">Маникюр + покрытие · 2 200 ₽</text><text x="145" y="136" fill="#a1a1a8" font-size="10">Мастер</text><circle cx="158" cy="152" r="11" fill="#3a3a3f"/><circle cx="188" cy="152" r="11" fill="#ff7a1a"/><circle cx="218" cy="152" r="11" fill="#3a3a3f"/><text x="145" y="182" fill="#a1a1a8" font-size="10">Среда, 4 декабря</text><g font-size="10" fill="#f4f4f5"><rect x="145" y="190" width="38" height="22" rx="5" fill="#232326"/><text x="153" y="205">10:00</text><rect x="188" y="190" width="38" height="22" rx="5" fill="#ff7a1a"/><text x="196" y="205" fill="#140a02">12:30</text><rect x="231" y="190" width="38" height="22" rx="5" fill="#232326"/><text x="239" y="205">15:00</text><rect x="145" y="218" width="38" height="22" rx="5" fill="#232326"/><text x="153" y="233">17:30</text></g><rect x="145" y="252" width="130" height="28" rx="7" fill="#ff7a1a"/><text x="177" y="270" fill="#140a02" font-size="12" font-weight="700">Записаться</text><rect x="300" y="60" width="104" height="46" rx="8" fill="#232326"/><text x="310" y="79" fill="#ff7a1a" font-size="10" font-weight="700">Push-напоминание</text><text x="310" y="95" fill="#f4f4f5" font-size="10">Завтра в 12:30 ждём вас</text></svg>';
+var SVG2='<svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Arial,sans-serif"><rect width="420" height="300" fill="#161618"/><rect x="14" y="12" width="392" height="276" rx="8" fill="#0b0b0c" stroke="#3a3a3f"/><rect x="14" y="12" width="392" height="22" rx="8" fill="#232326"/><circle cx="28" cy="23" r="3.5" fill="#ff7a1a"/><circle cx="40" cy="23" r="3.5" fill="#3a3a3f"/><circle cx="52" cy="23" r="3.5" fill="#3a3a3f"/><rect x="110" y="17" width="200" height="12" rx="6" fill="#0b0b0c"/><text x="160" y="26.5" fill="#a1a1a8" font-size="8">stroy-brigada.ru</text><text x="28" y="52" fill="#f4f4f5" font-size="11" font-weight="700">СтройБригада</text><text x="250" y="52" fill="#a1a1a8" font-size="8">Объекты  Услуги  Расчёт  Контакты</text><text x="28" y="88" fill="#f4f4f5" font-size="19" font-weight="700" font-family="Georgia,serif">Ремонт и строительство</text><text x="28" y="110" fill="#f4f4f5" font-size="19" font-weight="700" font-family="Georgia,serif">под ключ с гарантией</text><rect x="28" y="120" width="96" height="24" rx="5" fill="#ff7a1a"/><text x="40" y="136" fill="#140a02" font-size="10" font-weight="700">Рассчитать смету</text><rect x="236" y="66" width="156" height="88" rx="8" fill="#232326"/><text x="248" y="84" fill="#f4f4f5" font-size="10" font-weight="700">Калькулятор сметы</text><text x="248" y="99" fill="#a1a1a8" font-size="8">Площадь: 64 м²</text><rect x="248" y="104" width="132" height="4" rx="2" fill="#3a3a3f"/><rect x="248" y="104" width="80" height="4" rx="2" fill="#ff7a1a"/><text x="248" y="124" fill="#a1a1a8" font-size="8">Ремонт под ключ</text><text x="248" y="144" fill="#ff7a1a" font-size="15" font-weight="700">≈ 384 000 ₽</text><g><rect x="28" y="172" width="112" height="76" rx="6" fill="#232326"/><rect x="150" y="172" width="112" height="76" rx="6" fill="#2c2c30"/><rect x="272" y="172" width="112" height="76" rx="6" fill="#232326"/></g><g fill="#3a3a3f"><rect x="40" y="196" width="88" height="44"/><rect x="162" y="196" width="88" height="44"/><rect x="284" y="196" width="88" height="44"/></g><g fill="#ff7a1a"><rect x="52" y="212" width="24" height="28"/><rect x="174" y="208" width="30" height="32"/><rect x="296" y="214" width="26" height="26"/></g><g fill="#f4f4f5" font-size="8"><text x="36" y="188">Квартира, 64 м²</text><text x="158" y="188">Дом, 120 м²</text><text x="280" y="188">Офис, 80 м²</text></g><text x="28" y="266" fill="#a1a1a8" font-size="8">Заявка уходит в Telegram за секунду</text></svg>';
+CASES=[
+{icon:SVG1,title:'PWA для студии маникюра',niche:'Бьюти',desc:'Приложение для записи клиенток. Устанавливается на телефон прямо с сайта, без магазина приложений. Клиентка выбирает услугу, мастера и свободное время, а накануне визита получает push-напоминание. В приложении хранится история визитов и любимый мастер. Администратор видит расписание всех мастеров и закрывает слоты в один тап.',res:'Результат: меньше пропущенных записей, администратор не тратит время на переписку и звонки.',tags:['PWA','Онлайн-запись','Push','Офлайн-режим','Админ-панель'],link:''},
+{icon:SVG2,title:'Сайт для строительной бригады',niche:'Строительство',desc:'Сайт с портфолио реальных объектов, фильтром по типу работ и калькулятором ориентировочной сметы: клиент двигает ползунок площади и сразу видит примерную цену. Заявка с параметрами объекта мгновенно уходит бригадиру в Telegram. Сайт быстро открывается на телефоне и настроен для поиска.',res:'Результат: клиент приходит к разговору уже с понятным бюджетом, заявки приходят с готовыми параметрами.',tags:['Сайт','Калькулятор','Портфолио','Заявки в Telegram','SEO'],link:''}
+];
+var SVGA=`<svg viewBox='0 0 420 300' xmlns='http://www.w3.org/2000/svg' font-family='Segoe UI,Arial,sans-serif'><defs><linearGradient id='a1' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#2b2b30'/><stop offset='1' stop-color='#0b0b0c'/></linearGradient><linearGradient id='a2' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#f8dcd3'/><stop offset='1' stop-color='#dc9d92'/></linearGradient><filter id='a3' x='-20%' y='-20%' width='140%' height='140%'><feDropShadow dy='5' stdDeviation='6' flood-opacity='.55'/></filter></defs><rect width='420' height='300' fill='url(#a1)'/><g filter='url(#a3)'><rect x='22' y='8' width='172' height='284' rx='24' fill='#050505' stroke='#4a4a50' stroke-width='2'/><rect x='226' y='8' width='172' height='284' rx='24' fill='#050505' stroke='#4a4a50' stroke-width='2'/></g><rect x='28' y='14' width='160' height='272' rx='19' fill='#f7f4f2'/><rect x='232' y='14' width='160' height='272' rx='19' fill='#f7f4f2'/><rect x='88' y='18' width='40' height='9' rx='4.5' fill='#050505'/><rect x='292' y='18' width='40' height='9' rx='4.5' fill='#050505'/><g font-size='8' font-weight='700' fill='#222'><text x='40' y='26'>9:41</text><text x='244' y='26'>9:41</text></g><rect x='160' y='20' width='16' height='7' rx='2' fill='#222'/><rect x='364' y='20' width='16' height='7' rx='2' fill='#222'/><text x='38' y='48' font-size='13' font-weight='700' fill='#2a2a2e'>Nail Studio</text><text x='38' y='59' font-size='7.5' fill='#8a8a90'>Запись онлайн 24/7</text><circle cx='172' cy='49' r='8' fill='#ff7a1a'/><rect x='38' y='66' width='140' height='58' rx='10' fill='url(#a2)'/><g fill='#f4c3b8'><rect x='60' y='78' width='14' height='34' rx='7'/><rect x='78' y='72' width='14' height='40' rx='7'/><rect x='96' y='70' width='14' height='42' rx='7'/><rect x='114' y='75' width='14' height='37' rx='7'/></g><g fill='#fff'><rect x='62' y='80' width='10' height='10' rx='4'/><rect x='80' y='74' width='10' height='10' rx='4'/><rect x='98' y='72' width='10' height='10' rx='4'/><rect x='116' y='77' width='10' height='10' rx='4'/></g><text x='46' y='119' font-size='7.5' font-weight='700' fill='#6b3a33'>Новинка: нежный френч</text><rect x='38' y='130' width='140' height='24' rx='7' fill='#fff' stroke='#ff7a1a' stroke-width='1.5'/><text x='46' y='145' font-size='8.5' fill='#222'>Маникюр + покрытие</text><text x='170' y='145' font-size='8.5' font-weight='700' fill='#ff7a1a' text-anchor='end'>2 200 ₽</text><rect x='38' y='158' width='140' height='24' rx='7' fill='#fff'/><text x='46' y='173' font-size='8.5' fill='#222'>Педикюр</text><text x='170' y='173' font-size='8.5' font-weight='700' fill='#555' text-anchor='end'>2 800 ₽</text><text x='38' y='198' font-size='8' font-weight='700' fill='#2a2a2e'>Декабрь</text><g font-size='8' text-anchor='middle' fill='#444'><circle cx='50' cy='212' r='9' fill='#fff'/><text x='50' y='215'>2</text><circle cx='72' cy='212' r='9' fill='#fff'/><text x='72' y='215'>3</text><circle cx='94' cy='212' r='9' fill='#ff7a1a'/><text x='94' y='215' fill='#fff' font-weight='700'>4</text><circle cx='116' cy='212' r='9' fill='#fff'/><text x='116' y='215'>5</text><circle cx='138' cy='212' r='9' fill='#fff'/><text x='138' y='215'>6</text><circle cx='160' cy='212' r='9' fill='#fff'/><text x='160' y='215'>7</text></g><g font-size='8' text-anchor='middle'><rect x='38' y='228' width='42' height='18' rx='9' fill='#fff'/><text x='59' y='240' fill='#444'>10:00</text><rect x='84' y='228' width='42' height='18' rx='9' fill='#2a2a2e'/><text x='105' y='240' fill='#fff'>12:30</text><rect x='130' y='228' width='42' height='18' rx='9' fill='#fff'/><text x='151' y='240' fill='#444'>15:00</text></g><rect x='38' y='254' width='140' height='24' rx='12' fill='#ff7a1a'/><text x='108' y='270' font-size='9.5' font-weight='700' fill='#fff' text-anchor='middle'>Записаться на 12:30</text><text x='244' y='92' font-size='12' font-weight='700' fill='#2a2a2e'>Мои записи</text><rect x='238' y='100' width='148' height='52' rx='10' fill='#fff'/><rect x='246' y='108' width='30' height='36' rx='7' fill='#ff7a1a'/><text x='261' y='123' font-size='12' font-weight='700' fill='#fff' text-anchor='middle'>4</text><text x='261' y='136' font-size='7' fill='#fff' text-anchor='middle'>дек</text><text x='284' y='120' font-size='8.5' font-weight='700' fill='#222'>Маникюр + покрытие</text><text x='284' y='131' font-size='7.5' fill='#8a8a90'>12:30, мастер Анна</text><rect x='284' y='135' width='54' height='10' rx='5' fill='#dff3e7'/><text x='311' y='143' font-size='6.5' fill='#2e9e5b' text-anchor='middle'>Подтверждено</text><rect x='238' y='160' width='148' height='52' rx='10' fill='#fff'/><rect x='246' y='168' width='30' height='36' rx='7' fill='#3a3a3f'/><text x='261' y='183' font-size='12' font-weight='700' fill='#fff' text-anchor='middle'>18</text><text x='261' y='196' font-size='7' fill='#fff' text-anchor='middle'>дек</text><text x='284' y='180' font-size='8.5' font-weight='700' fill='#222'>Педикюр</text><text x='284' y='191' font-size='7.5' fill='#8a8a90'>15:00, мастер Мария</text><rect x='284' y='195' width='40' height='10' rx='5' fill='#fdf0d5'/><text x='304' y='203' font-size='6.5' fill='#b57a00' text-anchor='middle'>Ожидает</text><rect x='238' y='220' width='148' height='26' rx='8' fill='#fff'/><text x='246' y='236' font-size='8' fill='#222'>Бонус: 10-й маникюр в подарок</text><rect x='232' y='254' width='160' height='32' rx='0' fill='#fff'/><g fill='#ff7a1a'><circle cx='268' cy='270' r='6'/></g><g fill='#c9c9ce'><circle cx='312' cy='270' r='6'/><circle cx='356' cy='270' r='6'/></g><g filter='url(#a3)'><rect x='238' y='32' width='148' height='34' rx='10' fill='#2a2a2e'/></g><text x='248' y='46' font-size='7.5' font-weight='700' fill='#ff9a4d'>Nail Studio · сейчас</text><text x='248' y='58' font-size='8' fill='#f4f4f5'>Завтра в 12:30 ждём вас 💅</text></svg>`;
+var SVGB=`<svg viewBox='0 0 560 380' xmlns='http://www.w3.org/2000/svg' font-family='Segoe UI,Arial,sans-serif'><defs><linearGradient id='b1' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#1b1b1e'/><stop offset='1' stop-color='#3b3b42'/></linearGradient><linearGradient id='b3' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#f2c28a'/><stop offset='1' stop-color='#a8683f'/></linearGradient><linearGradient id='b5' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#b9cde0'/><stop offset='1' stop-color='#eef0f2'/></linearGradient><filter id='b4' x='-10%' y='-10%' width='120%' height='120%'><feDropShadow dy='4' stdDeviation='5' flood-opacity='.5'/></filter></defs><rect width='560' height='380' fill='#0f0f11'/><g filter='url(#b4)'><rect x='12' y='10' width='536' height='362' rx='10' fill='#f5f3f0'/></g><path d='M12 20a10 10 0 0 1 10-10h516a10 10 0 0 1 10 10v16H12z' fill='#2a2a2e'/><circle cx='28' cy='23' r='3.5' fill='#ff7a1a'/><circle cx='40' cy='23' r='3.5' fill='#5a5a60'/><circle cx='52' cy='23' r='3.5' fill='#5a5a60'/><rect x='120' y='16' width='320' height='14' rx='7' fill='#151517'/><text x='280' y='26' font-size='8' fill='#a1a1a8' text-anchor='middle'>stroy-brigada.ru</text><rect x='12' y='36' width='536' height='34' fill='#fff'/><rect x='26' y='44' width='18' height='18' rx='3' fill='#ff7a1a'/><text x='50' y='57' font-size='12' font-weight='700' fill='#1b1b1e'>СтройБригада</text><text x='210' y='57' font-size='8.5' fill='#55555c'>Объекты      Услуги      Расчёт      Отзывы      Контакты</text><rect x='446' y='44' width='92' height='18' rx='9' fill='#1b1b1e'/><text x='492' y='56' font-size='7.5' fill='#fff' text-anchor='middle'>+7 900 000-00-00</text><rect x='12' y='70' width='536' height='150' fill='url(#b1)'/><g opacity='.6'><rect x='240' y='150' width='96' height='70' fill='#55555c'/><polygon points='234,150 288,110 342,150' fill='#ff7a1a'/><rect x='252' y='168' width='18' height='28' fill='#1b1b1e'/><rect x='288' y='166' width='32' height='22' fill='#ffcf9a'/><rect x='336' y='128' width='20' height='92' fill='#44444a'/></g><text x='28' y='112' font-size='21' font-weight='700' fill='#fff' font-family='Georgia,serif'>Ремонт и строительство</text><text x='28' y='138' font-size='21' font-weight='700' fill='#fff' font-family='Georgia,serif'>под ключ, гарантия 5 лет</text><text x='28' y='158' font-size='9' fill='#c9c9ce'>Фиксированная смета, договор и график работ</text><rect x='28' y='172' width='112' height='26' rx='5' fill='#ff7a1a'/><text x='84' y='189' font-size='9.5' font-weight='700' fill='#140a02' text-anchor='middle'>Рассчитать смету</text><rect x='148' y='172' width='92' height='26' rx='5' fill='none' stroke='#9a9aa2'/><text x='194' y='189' font-size='9.5' fill='#fff' text-anchor='middle'>Наши объекты</text><g filter='url(#b4)'><rect x='372' y='84' width='164' height='124' rx='8' fill='#fff'/></g><text x='384' y='102' font-size='9.5' font-weight='700' fill='#1b1b1e'>Калькулятор сметы</text><text x='384' y='118' font-size='8' fill='#55555c'>Площадь: 64 м²</text><rect x='384' y='124' width='140' height='4' rx='2' fill='#d5d5da'/><rect x='384' y='124' width='84' height='4' rx='2' fill='#ff7a1a'/><circle cx='468' cy='126' r='5' fill='#ff7a1a'/><rect x='384' y='136' width='140' height='18' rx='4' fill='#f1f0ee' stroke='#d5d5da'/><text x='392' y='148' font-size='8' fill='#333'>Ремонт под ключ</text><text x='384' y='176' font-size='16' font-weight='700' fill='#ff7a1a'>≈ 384 000 ₽</text><rect x='384' y='184' width='140' height='16' rx='4' fill='#1b1b1e'/><text x='454' y='195' font-size='8' fill='#fff' text-anchor='middle'>Отправить заявку</text><rect x='12' y='220' width='536' height='40' fill='#fff'/><g text-anchor='middle'><text x='100' y='238' font-size='14' font-weight='700' fill='#ff7a1a' font-family='Georgia,serif'>12 лет</text><text x='100' y='251' font-size='8' fill='#55555c'>на рынке</text><text x='280' y='238' font-size='14' font-weight='700' fill='#ff7a1a' font-family='Georgia,serif'>240+</text><text x='280' y='251' font-size='8' fill='#55555c'>объектов сдано</text><text x='460' y='238' font-size='14' font-weight='700' fill='#ff7a1a' font-family='Georgia,serif'>5 лет</text><text x='460' y='251' font-size='8' fill='#55555c'>гарантия на работы</text></g><text x='26' y='282' font-size='12' font-weight='700' fill='#1b1b1e' font-family='Georgia,serif'>Наши объекты</text><rect x='400' y='271' width='28' height='15' rx='7.5' fill='#ff7a1a'/><text x='414' y='282' font-size='7.5' fill='#fff' text-anchor='middle'>Все</text><text x='436' y='282' font-size='7.5' fill='#55555c'>Квартиры   Дома   Офисы</text><rect x='26' y='292' width='162' height='70' rx='5' fill='url(#b3)'/><rect x='46' y='302' width='40' height='34' fill='#fff' opacity='.85'/><rect x='110' y='326' width='64' height='20' rx='4' fill='#3a2f2a'/><rect x='198' y='292' width='162' height='70' rx='5' fill='url(#b5)'/><rect x='236' y='322' width='90' height='40' fill='#8a8f96'/><polygon points='230,322 281,296 332,322' fill='#ff7a1a'/><rect x='270' y='336' width='16' height='26' fill='#2a2a2e'/><rect x='370' y='292' width='162' height='70' rx='5' fill='#34343a'/><rect x='384' y='318' width='56' height='8' fill='#8a8f96'/><rect x='456' y='318' width='56' height='8' fill='#8a8f96'/><rect x='384' y='338' width='56' height='8' fill='#8a8f96'/><rect x='456' y='338' width='56' height='8' fill='#8a8f96'/><rect x='26' y='346' width='162' height='16' fill='#000' opacity='.55'/><rect x='198' y='346' width='162' height='16' fill='#000' opacity='.55'/><rect x='370' y='346' width='162' height='16' fill='#000' opacity='.55'/><g font-size='8' fill='#fff'><text x='34' y='357'>Квартира, 64 м²</text><text x='206' y='357'>Дом, 120 м²</text><text x='378' y='357'>Офис, 80 м²</text></g></svg>`;
+CASES[0].icon=SVGA;CASES[1].icon=SVGB;
+var cl=document.getElementById('caseList');
+CASES.forEach(function(c){
+cl.insertAdjacentHTML('beforeend','<article class="panel svc case"><div class="cv">'+c.icon+'</div><div class="cb"><em>'+c.niche+'</em><h3>'+c.title+'</h3><p>'+c.desc+'</p><p class="res">'+c.res+'</p><div class="tg">'+c.tags.map(function(t){return '<span>'+t+'</span>'}).join('')+'</div>'+(c.link?'<a class="btn" href="'+c.link+'" target="_blank" rel="noopener">Открыть работу</a>':'')+'</div></article>');
+});
+var ICO={a:SVGA,b:SVGB},DEF=CASES.map(function(c,i){return {k:i?'b':'a',title:c.title,niche:c.niche,desc:c.desc,res:c.res,tags:c.tags.join(', '),link:'',img:''}}),LIST=DEF.slice(),isAdmin=false,dbc=null,asv=null,ED=-2,IMG='';
+function esc(s){return String(s==null?'':s).replace(/[&<>\u0022']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','\u0022':'&quot;',"'":'&#39;'}[m]})}
+function fv(i){return document.getElementById(i).value}
+function save(){if(dbc)dbc.doc('site/cases').set({list:LIST}).catch(function(){})}
+function draw(){cl.innerHTML='';LIST.forEach(function(c,i){var im=c.img?`<img src='${esc(c.img)}' alt='' style='width:100%;display:block'>`:(ICO[c.k]||`<div style='padding:40px;font-size:56px'>🖼️</div>`);var tg=String(c.tags||'').split(',').filter(Boolean).map(function(t){return '<span>'+esc(t.trim())+'</span>'}).join('');var lk=(c.link||'').indexOf('https://')===0?`<a class='btn' href='${esc(c.link)}' target='_blank' rel='noopener'>Открыть работу</a>`:'';var ad=isAdmin?`<div class='tg'><button class='tab' data-e='${i}'>Изменить</button><button class='tab' data-d='${i}'>Удалить</button></div>`:'';cl.insertAdjacentHTML('beforeend',`<article class='panel svc case'><div class='cv'>${im}</div><div class='cb'><em>${esc(c.niche)}</em><h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p><p class='res'>${esc(c.res)}</p><div class='tg'>${tg}</div>${lk}${ad}</div></article>`)})}
+function pan(){var a=document.getElementById('adm');if(!isAdmin){a.style.display='none';return}a.style.display='block';if(ED===-2){a.innerHTML=`<b>Режим администратора.</b> Эти кнопки видите только вы. <button class='tab' id='addc'>+ Добавить кейс</button>`;document.getElementById('addc').onclick=function(){ED=-1;pan()};return}
+var c=ED>=0?LIST[ED]:{};IMG=c.img||'';a.innerHTML=`<form id='cf'><label>Название<input id='f1' value='${esc(c.title)}'></label><label>Ниша<input id='f2' value='${esc(c.niche)}'></label><label>Описание<textarea id='f3' rows='3'>${esc(c.desc)}</textarea></label><label>Результат<input id='f4' value='${esc(c.res)}'></label><label>Теги через запятую<input id='f5' value='${esc(c.tags)}'></label><label>Ссылка на работу (https://...)<input id='f6' value='${esc(c.link)}'></label><label>Фото работы (файл с компьютера)<input id='f7' type='file' accept='image/*'></label><div><button class='btn' type='submit'>Сохранить</button> <button class='tab' type='button' id='cc'>Отмена</button></div></form>`;
+document.getElementById('cc').onclick=function(){ED=-2;pan()};document.getElementById('f7').onchange=function(){var f=this.files[0];if(f&&asv)asv.upload(f).then(function(r){IMG=r.url}).catch(function(){})};document.getElementById('cf').onsubmit=function(e){e.preventDefault();var o={k:c.k||'',title:fv('f1'),niche:fv('f2'),desc:fv('f3'),res:fv('f4'),tags:fv('f5'),link:fv('f6'),img:IMG};if(ED>=0)LIST[ED]=o;else LIST.push(o);ED=-2;save();draw();pan()}}
+cl.addEventListener('click',function(e){var t=e.target;if(t.dataset.e!==undefined){ED=+t.dataset.e;pan();document.getElementById('adm').scrollIntoView()}if(t.dataset.d!==undefined){LIST.splice(+t.dataset.d,1);save();draw()}});
+(async function(){try{var u=await claude.use('user');isAdmin=u?await u.isOwner():false;dbc=await claude.use('db');asv=isAdmin?await claude.use('assets'):null;if(dbc){var s=await dbc.doc('site/cases').get();if(s.exists&&s.data().list)LIST=s.data().list}}catch(e){}draw();pan()})();
+var RV=[{id:'d1',name:'Анна, владелица студии маникюра',work:'PWA для студии маникюра',rating:5,text:'Раньше записи шли через переписку, и половина клиенток забывала про визит. Теперь все записываются сами, а напоминания приходят на телефон. Администратор наконец занимается гостями, а не сообщениями.',date:'12.11.2026',ok:true,demo:true},{id:'d2',name:'Сергей, прораб строительной бригады',work:'Сайт для строительной бригады',rating:5,text:'Сделали понятный сайт с объектами и калькулятором. Клиенты приходят уже с представлением о цене, заявки сразу падают в Telegram. Сроки и цену выдержали.',date:'20.11.2026',ok:true,demo:true}];
+var rdb=null,radm=false,rl=document.getElementById('rlist'),rsel=document.getElementById('r2');
+S.forEach(function(s){rsel.insertAdjacentHTML('beforeend','<option>'+s[0]+'</option>')});rsel.insertAdjacentHTML('beforeend','<option>Другое</option>');
+function rv(i){return document.getElementById(i).value}
+function rsave(){if(rdb)rdb.doc('feedback/list').set({list:RV}).catch(function(){})}
+function rdraw(){var ok=RV.filter(function(r){return r.ok}),L=radm?RV:ok,avg=ok.length?(ok.reduce(function(s,r){return s+r.rating},0)/ok.length).toFixed(1):'—';document.getElementById('rsum').innerHTML=`<b style='font-size:28px;color:var(--or)'>${avg}</b> из 5, отзывов: ${ok.length}`;rl.innerHTML='';L.forEach(function(r){var st='★'.repeat(r.rating)+'☆'.repeat(5-r.rating);var ad=radm?`<div class='tg'>${r.ok?'':`<button class='tab' data-ra='${esc(r.id)}'>Одобрить</button>`}<button class='tab' data-rd='${esc(r.id)}'>Удалить</button></div>`:'';rl.insertAdjacentHTML('beforeend',`<article class='panel svc'><div class='stars'>${st}</div><p class='rq'>${esc(r.text)}</p><div class='meta'><span><b>${esc(r.name)}</b><br>${esc(r.work)}</span><span>${esc(r.date)}</span></div>${r.demo?`<div class='tg'><span>Пример отзыва</span></div>`:''}${r.ok?'':`<div class='pend'>Ожидает проверки</div>`}${ad}</article>`)})}
+rl.addEventListener('click',function(e){var t=e.target,a=t.dataset.ra,d=t.dataset.rd;if(a){RV.forEach(function(r){if(r.id===a)r.ok=true});rsave();rdraw()}if(d){RV=RV.filter(function(r){return r.id!==d});rsave();rdraw()}});
+document.getElementById('rf').addEventListener('submit',async function(e){e.preventDefault();var f=this,m=document.getElementById('rmsg'),r={id:'r'+Date.now(),name:rv('r1'),work:rv('r2'),rating:+rv('r3'),text:rv('r4'),date:new Date().toLocaleDateString('ru-RU'),ok:false};try{if(!rdb)throw 0;var s=await rdb.doc('feedback/list').get(),cur=s.exists&&s.data().list?s.data().list:RV.filter(function(x){return x.demo});cur.push(r);await rdb.doc('feedback/list').set({list:cur});RV=cur;rdraw();f.reset();m.textContent='Спасибо! Отзыв отправлен и появится после проверки.'}catch(x){location.href='mailto:hello@example.com?subject='+encodeURIComponent('Отзыв о работе')+'&body='+encodeURIComponent(r.name+'\n'+r.work+'\nОценка: '+r.rating+'/5\n'+r.text);m.textContent='Открываем почту, чтобы отправить отзыв.'}});
+(async function(){try{var u=await claude.use('user');radm=u?await u.isOwner():false;rdb=await claude.use('db');if(rdb){var s=await rdb.doc('feedback/list').get();if(s.exists&&s.data().list)RV=s.data().list}}catch(e){}rdraw()})();
+var R=['home','about','services','cases','reviews','process','support','faq','contact'];
+function route(){
+var k=location.hash.slice(1);if(R.indexOf(k)<0)k='home';
+R.forEach(function(p){document.getElementById(p).classList.toggle('on',p===k)});
+document.querySelectorAll('#menu a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+k)});
+window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
